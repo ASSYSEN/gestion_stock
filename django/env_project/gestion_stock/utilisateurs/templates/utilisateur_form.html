@@ -1,0 +1,33 @@
+{% extends 'utilisateurs/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0" style="border-radius: 12px;">
+            <div class="card-header bg-dark text-white py-3" style="border-radius: 12px 12px 0 0;">
+                <h5 class="mb-0">👤 Ajouter un nouvel utilisateur / employé</h5>
+            </div>
+            <div class="card-body p-4">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {% for field in form %}
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-secondary">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.help_text %}
+                        <div class="form-text small text-muted">{{ field.help_text }}</div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <a href="{% url 'produit_list' %}" class="btn btn-light">Annuler</a>
+                        <button type="submit" class="btn btn-dark" style="background-color: #700d2b; border: none;">
+                            Créer le compte
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

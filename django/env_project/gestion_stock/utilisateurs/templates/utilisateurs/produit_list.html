@@ -1,0 +1,74 @@
+{% extends 'utilisateurs/base.html' %}
+
+{% block content %}
+<div style="padding: 20px; background-color: #fdfbfb; min-height: 100vh; font-family: 'Segoe UI', system-ui, sans-serif;">
+    
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <h2 style="font-weight: 700; color: #212529; margin: 0; font-size: 24px;">Produits cosmétiques</h2>
+        
+        <div style="display: flex; gap: 12px;">
+            <a href="#" style="background-color: #495057; color: white; text-decoration: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 13px; display: inline-flex; align-items: center; gap: 8px; shadow-sm">
+                <i class="fa-solid fa-arrows-rotate"></i> Enregistrer un mouvement
+            </a>
+            {% if user.role == 'responsable' or user.role == 'admin' or user.is_superuser %}
+            <a href="{% url 'produit_create' %}" style="background-color: #700d2b; color: white; text-decoration: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 13px; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 4px rgba(112, 13, 43, 0.2);">
+                <i class="fa-solid fa-plus"></i> Ajouter un produit
+            </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div style="background: white; padding: 25px; border-radius: 16px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); overflow: hidden;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left; vertical-align: middle;">
+            <thead>
+                <tr style="color: #6c757d; font-size: 13px; font-weight: 700; text-transform: uppercase; border-bottom: 2px solid #f1f1f1; letter-spacing: 0.5px;">
+                    <th style="padding: 15px 12px;">Référence</th>
+                    <th style="padding: 15px 12px;">Nom du produit</th>
+                    <th style="padding: 15px 12px;">Catégorie</th>
+                    <th style="padding: 15px 12px;">Prix unitaire</th>
+                    <th style="padding: 15px 12px; text-align: center;">Stock Actuel</th>
+                    <th style="padding: 15px 12px;">Fournisseur</th>
+                    <th style="padding: 15px 12px; text-align: right;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in produits %}
+                <tr style="border-bottom: 1px solid #f8f9fa; font-size: 14px; transition: background 0.2s;">
+                    <td style="padding: 15px 12px; color: #6c757d; font-family: monospace; font-weight: 600;">{{ p.reference|default:"#REF-00" }}</td>
+                    <td style="padding: 15px 12px; font-weight: 600; color: #212529;">{{ p.nom }}</td>
+                    <td style="padding: 15px 12px;"><span style="background: #f1f3f5; color: #495057; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600;">{{ p.categorie|default:"Skincare" }}</span></td>
+                    <td style="padding: 15px 12px; font-weight: 600; color: #212529;">{{ p.prix }} FCFA</td>
+                    <td style="padding: 15px 12px; text-align: center;">
+                        <span style="padding: 6px 12px; border-radius: 8px; font-weight: 700; font-size: 13px; 
+                            {% if p.quantite_stock <= p.seuil_alerte %} background-color: #ffebee; color: #c62828; {% else %} background-color: #e8f5e9; color: #2e7d32; {% endif %}">
+                            {{ p.quantite_stock }}
+                        </span>
+                    </td>
+                    <td style="padding: 15px 12px; color: #495057;">{{ p.fournisseur|default:"Non spécifié" }}</td>
+                    
+                    <td style="padding: 15px 12px; text-align: right;">
+                        {% if user.role == 'responsable' or user.role == 'admin' or user.is_superuser %}
+                            <a href="{% url 'produit_update' p.pk %}" style="color: #495057; text-decoration: none; margin-right: 12px; font-weight: 600; font-size: 13px;">
+                                <i class="fa-regular fa-pen-to-square"></i> Modifier
+                            </a>
+                            <a href="{% url 'produit_delete' p.pk %}" style="color: #dc3545; text-decoration: none; font-weight: 600; font-size: 13px;">
+                                <i class="fa-regular fa-trash-can"></i> Supprimer
+                            </a>
+                        {% else %}
+                            <span style="color: #adb5bd; font-size: 12.5px; font-style: italic;">Lecture seule</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" style="padding: 40px; text-align: center; color: #6c757d; font-size: 15px;">
+                        <i class="fa-solid fa-wand-magic-sparkles" style="font-size: 24px; color: #700d2b; display: block; margin-bottom: 10px;"></i>
+                        Aucun produit skincare en stock pour le moment.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'utilisateurs/base.html' %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 550px;">
+    <div class="card shadow-sm border-danger" style="border-radius: 12px;">
+        <div class="card-header bg-danger text-white p-3" style="border-top-left-radius: 12px; border-top-right-radius: 12px;">
+            <h5 class="mb-0"><i class="fa-solid fa-triangle-exclamation me-2"></i> Supprimer un produit ?</h5>
+        </div>
+        <div class="card-body p-4">
+            <p>Êtes-vous sûr de vouloir supprimer définitivement le produit suivant du catalogue FaryCosmetics ?</p>
+            <div class="p-3 bg-light rounded mb-4" style="border-left: 4px solid #dc3545;">
+                <strong>Nom :</strong> {{ object.nom }}<br>
+                <strong>Référence :</strong> {{ object.reference }}<br>
+                <strong>Stock actuel :</strong> {{ object.quantite_stock }} unités
+            </div>
+            
+            <form method="post">
+                {% csrf_token %}
+                <div class="d-flex justify-content-end gap-2">
+                    <a href="{% url 'dashboard' %}" class="btn btn-light" style="font-weight: 600;">Annuler</a>
+                    <button type="submit" class="btn btn-danger" style="font-weight: 600;">
+                        <i class="fa-solid fa-trash me-2"></i> Confirmer la suppression
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends 'utilisateurs/base.html' %}
+
+{% block content %}
+<div class="row mt-4">
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">📋 Informations Produit</h5>
+            </div>
+            <div class="card-body">
+                <h3 class="fw-bold text-primary mb-3">{{ object.nom }}</h3>
+                <p><strong>Référence :</strong> {{ object.reference }}</p>
+                <p><strong>Catégorie :</strong> {{ object.categorie|default:"-" }}</p>
+                <p><strong>Prix :</strong> {{ object.prix }} FCFA</p>
+                <p><strong>Fournisseur :</strong> {{ object.fournisseur.nom }}</p>
+                <hr>
+                <h5>Stock Actuel : 
+                    {% if object.est_en_alerte %}
+                        <span class="badge bg-danger">⚠️ {{ object.quantite_stock }} (Bas)</span>
+                    {% else %}
+                        <span class="badge bg-success">{{ object.quantite_stock }}</span>
+                    {% endif %}
+                </h5>
+                <div class="d-grid gap-2 mt-4">
+                    <a href="{% url 'produit_list' %}" class="btn btn-secondary">Retour au tableau de bord</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0">📊 Historique des Flux (Entrées / Sorties)</h5>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-striped mb-0">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Quantité</th>
+                            <th>Auteur</th>
+                            <th>Motif</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for m in mouvements %}
+                        <tr>
+                            <td>{{ m.date_mouvement|date:"d/m/Y H:i" }}</td>
+                            <td>
+                                {% if m.type_mouvement == 'ENTREE' %}
+                                    <span class="badge bg-success">🟢 Entrée</span>
+                                {% else %}
+                                    <span class="badge bg-danger">🔴 Sortie</span>
+                                {% endif %}
+                            </td>
+                            <td class="fw-bold">{{ m.quantite }}</td>
+                            <td>{{ m.auteur.email|default:"Inconnu" }}</td>
+                            <td class="text-muted">{{ m.motif|default:"-" }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-center py-4 text-muted">Aucun mouvement enregistré pour ce produit.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

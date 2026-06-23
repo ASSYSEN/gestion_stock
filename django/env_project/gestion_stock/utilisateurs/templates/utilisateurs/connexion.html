@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - StockFarycosmetics</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body style="margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; background-color: #fdfbfb; display: flex; justify-content: center; align-items: center; min-height: 100vh;">
+
+    <div style="background: white; padding: 40px; border-radius: 16px; box-shadow: 0 10px 25px rgba(112, 13, 43, 0.05); width: 100%; max-width: 400px; text-align: center; border: 1px solid #f1f1f1;">
+        
+        <!-- Logo Branding FaryCosmetics -->
+        <div style="margin-bottom: 30px;">
+            <span style="color: #700d2b; font-size: 24px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; display: block; margin-bottom: 5px;">
+                <i class="fa-solid fa-box-open" style="margin-right: 8px;"></i>StockFarycosmetics
+            </span>
+            <small style="color: #6c757d; font-size: 14px; font-weight: 500;">Espace de Gestion des Stocks</small>
+        </div>
+
+        <form method="post" style="text-align: left;">
+            {% csrf_token %}
+            
+            <!-- Gestion des erreurs -->
+            {% if form.errors %}
+                <div style="background-color: #ffebee; color: #c62828; padding: 12px; border-radius: 8px; font-size: 14px; margin-bottom: 20px; font-weight: 500; border-left: 4px solid #c62828;">
+                    Identifiants incorrects. Veuillez réessayer.
+                </div>
+            {% endif %}
+
+            <!-- Champ Email -->
+            <div style="margin-bottom: 20px;">
+                <label for="id_username" style="display: block; margin-bottom: 8px; font-weight: 600; color: #212529; font-size: 14px;">Adresse email</label>
+                <input type="email" name="username" id="id_username" required placeholder="votre@email.com" 
+                    style="width: 100%; padding: 12px 16px; border: 1.5px solid #dee2e6; border-radius: 8px; font-size: 14px; color: #212529; box-sizing: border-box; outline: none; transition: border-color 0.2s;"
+                    onfocus="this.style.borderColor='#700d2b'" onblur="this.style.borderColor='#dee2e6'">
+            </div>
+
+            <!-- Champ Mot de passe -->
+            <div style="margin-bottom: 28px;">
+                <label for="id_password" style="display: block; margin-bottom: 8px; font-weight: 600; color: #212529; font-size: 14px;">Mot de passe</label>
+                <input type="password" name="password" id="id_password" required placeholder="••••••••" 
+                    style="width: 100%; padding: 12px 16px; border: 1.5px solid #dee2e6; border-radius: 8px; font-size: 14px; color: #212529; box-sizing: border-box; outline: none; transition: border-color 0.2s;"
+                    onfocus="this.style.borderColor='#700d2b'" onblur="this.style.borderColor='#dee2e6'">
+            </div>
+
+            <!-- Bouton Bordeaux -->
+            <button type="submit" 
+                style="width: 100%; background-color: #700d2b; color: white; border: none; padding: 14px; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; transition: background-color 0.2s; box-shadow: 0 4px 6px rgba(112, 13, 43, 0.15);"
+                onmouseover="this.style.backgroundColor='#590a22'" onmouseout="this.style.backgroundColor='#700d2b'">
+                Se connecter
+            </button>
+        </form>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+{% extends 'utilisateurs/base.html' %}
+
+{% block content %}
+<div class="container-fluid" style="max-width: 800px; margin: 0 auto;">
+    
+    <div class="d-flex align-items-center justify-content-between mb-4 pb-3" style="border-bottom: 2px solid #dee2e6;">
+        <div>
+            <h2 style="color: #700d2b; font-weight: 700; margin: 0;">
+                <i class="fa-solid fa-user-plus me-2"></i> Ajouter un nouvel employé
+            </h2>
+            <small class="text-muted">Créez un compte pour un nouvel administrateur ou magasinier.</small>
+        </div>
+    </div>
+
+    <div class="card shadow-sm" style="border-radius: 12px; border: 1px solid #e5e5e5; background: #ffffff;">
+        <div class="card-body p-4">
+            
+            <form method="post" novalidate>
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger" style="background-color: #ffebee; color: #c62828; border-left: 4px solid #c62828;">
+                        {% for error in form.non_field_errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <div class="row g-3">
+                    {% for field in form %}
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ field.id_for_label }}" class="form-label" style="font-weight: 600; color: #495057; font-size: 14px;">
+                                {% if field.name == 'username' %}
+                                    Adresse email (Identifiant)
+                                {% else %}
+                                    {{ field.label }}
+                                {% endif %}
+                            </label>
+                            
+                            <div class="input-group">
+                                {{ field }}
+                            </div>
+
+                            {% if field.errors %}
+                                <div class="text-danger mt-1" style="font-size: 13px; font-weight: 500;">
+                                    {{ field.errors|striptags }}
+                                </div>
+                            {% endif %}
+                            
+                            {% if field.help_text %}
+                                <small class="form-text text-muted d-block mt-1" style="font-size: 12.5px; line-height: 1.4;">
+                                    {% if 'password' in field.name or 'password1' in field.name %}
+                                        <span class="text-secondary" style="font-weight: 500;">Exigences du mot de passe :</span>
+                                        <ul style="margin: 5px 0 0 20px; padding: 0; list-style-type: disc;">
+                                            <li>Ne doit pas être trop similaire à vos autres informations.</li>
+                                            <li>Doit contenir au moins 8 caractères.</li>
+                                            <li>Ne doit pas être un mot de passe trop commun.</li>
+                                            <li>Ne doit pas être entièrement numérique.</li>
+                                        </ul>
+                                    {% elif 'password2' in field.name %}
+                                        Saisissez à nouveau le même mot de passe pour vérification.
+                                    {% else %}
+                                        {{ field.help_text|safe }}
+                                    {% endif %}
+                                </small>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="d-flex justify-content-end gap-3 mt-4 pt-3" style="border-top: 1px solid #f1f1f1;">
+                    <a href="{% url 'dashboard' %}" class="btn btn-light" style="padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 14px;">
+                        Annuler
+                    </a>
+                    <button type="submit" class="btn" 
+                        style="background-color: #700d2b; color: white; padding: 10px 24px; border-radius: 8px; font-weight: 600; font-size: 14px; transition: background-color 0.2s;"
+                        onmouseover="this.style.backgroundColor='#590a22'" 
+                        onmouseout="this.style.backgroundColor='#700d2b'">
+                        <i class="fa-solid fa-check me-2"></i> Enregistrer l'employé
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    document.querySelectorAll('input, select, textarea').forEach(function(el) {
+        if (el.tagName.toLowerCase() === 'select') {
+            el.classList.add('form-select'); // 🌟 Utilise form-select pour les listes déroulantes
+            el.style.padding = '10px 12px';
+            el.style.borderRadius = '8px';
+            el.style.fontSize = '14px';
+        } else if (el.type !== 'checkbox' && el.type !== 'radio') {
+            el.classList.add('form-control');
+            el.style.padding = '10px 12px';
+            el.style.borderRadius = '8px';
+            el.style.fontSize = '14px';
+        } else {
+            el.classList.add('form-check-input');
+        }
+    });
+</script>
+{% endblock %}

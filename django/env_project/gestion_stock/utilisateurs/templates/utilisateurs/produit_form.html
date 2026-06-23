@@ -1,0 +1,88 @@
+{% extends 'utilisateurs/base.html' %}
+
+{% block content %}
+<div style="padding: 20px; background-color: #fdfbfb; min-height: 100vh; font-family: 'Segoe UI', system-ui, sans-serif;">
+    
+    <div style="margin-bottom: 20px;">
+        <a href="{% url 'produit_list' %}" style="color: #700d2b; text-decoration: none; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 6px;">
+            <i class="fa-solid fa-arrow-left"></i> Retour à la liste
+        </a>
+    </div>
+
+    <div style="max-width: 650px; background: white; padding: 35px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); border-top: 4px solid #700d2b;">
+        
+        <h3 style="font-weight: 700; color: #212529; margin-top: 0; margin-bottom: 25px; font-size: 22px; display: flex; align-items: center; gap: 10px;">
+            <i class="fa-solid fa-box-open" style="color: #700d2b;"></i> ✨ Ajouter un nouveau produit au catalogue
+        </h3>
+
+        <form method="post" style="display: flex; flex-direction: column; gap: 20px;">
+            {% csrf_token %}
+            
+            <style>
+                .form-group-custom {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 6px;
+                }
+                .form-group-custom label {
+                    font-weight: 600;
+                    color: #495057;
+                    font-size: 14px;
+                }
+                /* Cible tous les champs générés par Django pour les rendre superbes */
+                .form-group-custom input, 
+                .form-group-custom select, 
+                .form-group-custom textarea,
+                form input[type="text"], 
+                form input[type="number"], 
+                form select {
+                    width: 100%;
+                    padding: 10px 14px;
+                    border: 1px solid #dee2e6;
+                    border-radius: 8px;
+                    font-size: 14px;
+                    color: #212529;
+                    background-color: #f8f9fa;
+                    transition: all 0.2s;
+                    box-sizing: border-box;
+                    margin-bottom: 12px; /* Espace si Django génère les balises à la suite */
+                }
+                form input:focus, form select:focus {
+                    border-color: #700d2b !important;
+                    background-color: #fff !important;
+                    outline: none;
+                    box-shadow: 0 0 0 3px rgba(112, 13, 43, 0.1);
+                }
+            </style>
+
+            <div class="django-form-styled">
+                {% if form %}
+                    {% for field in form %}
+                        <div class="form-group-custom">
+                            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.errors %}
+                                <small style="color: #dc3545; font-weight: 600;">{{ field.errors|striptags }}</small>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p style="color: red;">Erreur : L'objet formulaire n'a pas été transmis correctement par la vue.</p>
+                {% endif %}
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 15px; margin-top: 10px; border-top: 1px solid #f1f1f1; padding-top: 20px;">
+                <button type="submit" 
+                        style="background-color: #700d2b; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 4px rgba(112, 13, 43, 0.2); transition: background 0.2s;">
+                    <i class="fa-solid fa-floppy-disk"></i> Enregistrer le produit
+                </button>
+                
+                <a href="{% url 'produit_list' %}" 
+                   style="background-color: #f8f9fa; color: #495057; text-decoration: none; padding: 12px 24px; border-radius: 8px; font-weight: 600; font-size: 14px; border: 1px solid #dee2e6; text-align: center; transition: all 0.2s;">
+                    Annuler
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

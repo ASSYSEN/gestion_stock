@@ -1,0 +1,115 @@
+{% extends 'utilisateurs/base.html' %}
+
+{% block content %}
+<div style="padding: 20px; background-color: #fdfbfb; min-height: 100vh; font-family: 'Segoe UI', system-ui, sans-serif;">
+    
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; border-bottom: 2px solid #f1f1f1; padding-bottom: 15px;">
+        <div>
+            <h2 style="font-weight: 700; color: #212529; margin: 0; font-size: 24px;">
+                <i class="fa-solid fa-chart-pie me-2" style="color: #700d2b;"></i>Tableau de bord
+            </h2>
+            <small class="text-muted">Bienvenue sur votre espace FaryCosmetics, <strong>{{ request.user.get_role_display }}</strong>.</small>
+        </div>
+        
+        <div>
+            {% if user.role == 'responsable' or user.role == 'admin' or user.is_superuser %}
+                <a href="{% url 'produit_create' %}" 
+                   style="background-color: #700d2b; color: white; text-decoration: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 13px; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 4px rgba(112, 13, 43, 0.2); transition: background 0.2s;">
+                    <i class="fa-solid fa-plus"></i> Ajouter un produit
+                </a>
+            {% endif %}
+            {% if user.role == 'magasinier' %}
+                <a href="{% url 'mouvement_create' %}" 
+                   style="background-color: #495057; color: white; text-decoration: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 13px; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                    <i class="fa-solid fa-arrows-rotate"></i> Enregistrer un mouvement
+                </a>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if user.role != 'magasinier' or user.is_superuser %}
+    <div style="display: flex; gap: 20px; margin-bottom: 30px; flex-wrap: wrap;">
+        
+        <div style="flex: 1; min-width: 250px; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); border-top: 4px solid #700d2b;">
+            <div style="color: #6c757d; font-size: 13px; font-weight: 600; text-transform: uppercase;">💵 Valeur du stock</div>
+            <h3 style="margin: 10px 0 0 0; font-size: 24px; font-weight: 700; color: #212529;">{{ valeur_totale|default:"0" }} <span style="font-size: 16px;">FCFA</span></h3>
+        </div>
+
+        <div style="flex: 1; min-width: 250px; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); border-top: 4px solid #495057;">
+            <div style="color: #6c757d; font-size: 13px; font-weight: 600; text-transform: uppercase;">🛒 Total des produits</div>
+            <h3 style="margin: 10px 0 0 0; font-size: 24px; font-weight: 700; color: #212529;">{{ total_produits|default:"0" }}</h3>
+        </div>
+
+        <div style="flex: 1; min-width: 250px; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); border-top: 4px solid #dc3545;">
+            <div style="color: #6c757d; font-size: 13px; font-weight: 600; text-transform: uppercase;">📉 Alertes stock bas</div>
+            <h3 style="margin: 10px 0 0 0; font-size: 24px; font-weight: 700; color: #dc3545;">{{ low_stock_count|default:"0" }}</h3>
+        </div>
+        
+    </div>
+    {% endif %}
+
+    <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+        
+        {% if user.role != 'magasinier' or user.is_superuser %}
+        <div style="flex: 2; min-width: 350px; background: white; padding: 25px; border-radius: 16px; box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
+            <h5 style="margin-top: 0; margin-bottom: 20px; font-size: 16px; font-weight: 700; color: #212529;">
+                <i class="fa-solid fa-triangle-exclamation" style="color: #dc3545; margin-right: 8px;"></i> Stocks critiques
+            </h5>
+            <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                <thead>
+                    <tr style="color: #6c757d; font-size: 13px; border-bottom: 1px solid #f1f1f1; text-transform: uppercase; font-weight: 700;">
+                        <th style="padding-bottom: 12px;">Produit</th>
+                        <th style="padding-bottom: 12px;">Stock Actuel</th>
+                        <th style="padding-bottom: 12px;">Seuil d'Alerte</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in produits_critiques %}
+                    <tr style="border-bottom: 1px solid #f8f9fa; font-size: 14px;">
+                        <td style="padding: 12px 0; font-weight: 600; color: #212529;">{{ p.nom }}</td>
+                        <td style="padding: 12px 0; color: #dc3545; font-weight: 700;">{{ p.quantite_stock }}</td>
+                        <td style="padding: 12px 0; color: #6c757d;">{{ p.seuil_alerte }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="3" style="padding: 30px 0; text-align: center; color: #2e7d32; font-size: 14px; font-weight: 600;">
+                            <i class="fa-regular fa-circle-check me-2"></i> Tous vos cosmétiques sont bien approvisionnés !
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+        
+        <div style="flex: 1; min-width: 300px; background: white; padding: 25px; border-radius: 16px; box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
+            <h5 style="margin-top: 0; margin-bottom: 20px; font-size: 16px; font-weight: 700; color: #212529;">
+                <i class="fa-regular fa-clock" style="color: #495057; margin-right: 8px;"></i> Flux & Activité Récente
+            </h5>
+            <div>
+                {% for m in mouvements_recents %}
+                <div style="padding: 12px 0; border-bottom: 1px solid #f8f9fa; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <span style="font-weight: 600; color: #212529; font-size: 14px; display: block;">{{ m.produit.nom }}</span>
+                        <small style="color: #6c757d; font-size: 11px;">
+                            {{ m.date_mouvement|date:"d M, H:i" }} &bull; Par {{ m.auteur.get_full_name|default:m.auteur.email }}
+                        </small>
+                    </div>
+                    {% if m.type_mouvement == 'ENTREE' %}
+                        <span style="background: #e8f5e9; color: #2e7d32; padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 700;" title="Entrée de stock">+{{ m.quantite }}</span>
+                    {% else %}
+                        <span style="background: #ffebee; color: #c62828; padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 700;" title="Sortie de stock">-{{ m.quantite }}</span>
+                    {% endif %}
+                </div>
+                {% empty %}
+                <div style="color: #6c757d; text-align: center; padding: 30px 0; margin: 0; font-size: 13px;">
+                    <i class="fa-solid fa-timeline d-block mb-2" style="font-size: 20px; color: #dee2e6;"></i>
+                    Aucun mouvement de stock enregistré récemment.
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
